@@ -96,7 +96,9 @@ mutexcc status                       # list all held locks
 mutexcc gc                           # prune expired locks
 ```
 
-Add `--json` to any command for machine-readable output.
+For machine-readable output, use `--json` before or after any of the lock
+commands above. For example, `mutexcc --json status` and `mutexcc status --json`
+are equivalent.
 
 ## Agent identity
 

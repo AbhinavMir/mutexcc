@@ -514,8 +514,13 @@ def main():
     pc.add_argument("path")
     pc.add_argument("--agent")
 
-    sub.add_parser("status", help="list all held locks")
-    sub.add_parser("gc", help="prune expired / dead-process locks")
+    ps = sub.add_parser("status", help="list all held locks")
+    pg = sub.add_parser("gc", help="prune expired / dead-process locks")
+
+    # An absent trailing flag must not overwrite --json from the root parser.
+    for parser in (pa, pr, pc, ps, pg):
+        parser.add_argument("--json", action="store_true", default=argparse.SUPPRESS,
+                            help="machine-readable output")
 
     ph = sub.add_parser("hook", help="(internal) Claude Code hook handler")
     ph.add_argument("phase", choices=["pre", "post"])
